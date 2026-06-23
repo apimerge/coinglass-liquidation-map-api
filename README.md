@@ -160,6 +160,30 @@ curl -X POST "http://127.0.0.1:8000/liquidation-map" \
   -d '{"symbol":"Binance_BTCUSDT","range":"1d"}'
 ```
 
+## Error response
+
+If the Apify Actor finishes with a non-success status, the API returns run details and any dataset error items that were available.
+
+```json
+{
+  "detail": {
+    "message": "Actor run did not succeed.",
+    "actor": "api_merge/coinglass-liquidation-map",
+    "runId": "abc123",
+    "status": "FAILED",
+    "statusMessage": "CoinGlass did not return usable data right now.",
+    "exitCode": 91,
+    "datasetId": "def456",
+    "input": {
+      "mode": "liquidation_map",
+      "symbol": "Binance_BTCUSDT",
+      "range": "1d"
+    },
+    "datasetItems": []
+  }
+}
+```
+
 ## Input
 
 | Field | Required | Example | Description |
@@ -232,4 +256,3 @@ https://apify.com/api_merge/coinglass-liquidation-map
     ├── python.md
     └── run_liquidation_map.py
 ```
-
